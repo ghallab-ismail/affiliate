@@ -1,0 +1,16 @@
+{
+    "name": "affilitest-root",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "install:backend": "npm install --prefix affilitest-backend",
+        "install:frontend": "npm install --prefix affilitest-ui",
+        "install:all": "npm run install:backend && npm run install:frontend",
+        "dev:backend": "npm start --prefix affilitest-backend",
+        "dev:frontend": "npm run dev --prefix affilitest-ui",
+        "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+    },
+    "devDependencies": {
+        "concurrently": "^9.1.2"
+    }
+}

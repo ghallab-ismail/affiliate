@@ -1,0 +1,28 @@
+generated: "2025-11-13T15:36:26.4590279+01:00"
+project: "Affilitest-ui"
+project_type: "software"
+selected_track: "method"
+field_type: "brownfield"
+workflow_path: ".bmad/bmm/workflows/workflow-status/paths/method-brownfield.yaml"
+workflow_status:
+  # Prerequisite: Documentation (include if project lacks docs)
+  document-project: required  # agent: analyst
+
+  # Phase 0: Discovery (user-selected)
+  brainstorm-project: optional  # agent: analyst
+  research: optional  # agent: analyst
+
+  # Phase 1: Planning
+  prd: required  # agent: pm
+  validate-prd: optional  # agent: pm
+  create-design: conditional  # agent: ux-designer
+
+  # Phase 2: Solutioning
+  create-architecture: recommended  # agent: architect
+  test-design: recommended  # agent: tea
+  validate-architecture: optional  # agent: architect
+  solutioning-gate-check: required  # agent: architect
+
+  # Phase 3: Implementation
+  sprint-planning: required  # agent: sm
+

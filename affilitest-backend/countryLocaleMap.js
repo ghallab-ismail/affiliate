@@ -1,0 +1,90 @@
+/**
+ * Maps country ISO codes to locale, timezone, and language settings.
+ * Used to make the headless browser fingerprint match the proxy's geo-location.
+ */
+const countryLocaleMap = {
+    us: { locale: "en-US", timezone: "America/New_York", language: "en-US,en;q=0.9" },
+    gb: { locale: "en-GB", timezone: "Europe/London", language: "en-GB,en;q=0.9" },
+    ca: { locale: "en-CA", timezone: "America/Toronto", language: "en-CA,en;q=0.9" },
+    au: { locale: "en-AU", timezone: "Australia/Sydney", language: "en-AU,en;q=0.9" },
+    de: { locale: "de-DE", timezone: "Europe/Berlin", language: "de-DE,de;q=0.9,en;q=0.8" },
+    fr: { locale: "fr-FR", timezone: "Europe/Paris", language: "fr-FR,fr;q=0.9,en;q=0.8" },
+    es: { locale: "es-ES", timezone: "Europe/Madrid", language: "es-ES,es;q=0.9,en;q=0.8" },
+    it: { locale: "it-IT", timezone: "Europe/Rome", language: "it-IT,it;q=0.9,en;q=0.8" },
+    br: { locale: "pt-BR", timezone: "America/Sao_Paulo", language: "pt-BR,pt;q=0.9,en;q=0.8" },
+    pt: { locale: "pt-PT", timezone: "Europe/Lisbon", language: "pt-PT,pt;q=0.9,en;q=0.8" },
+    nl: { locale: "nl-NL", timezone: "Europe/Amsterdam", language: "nl-NL,nl;q=0.9,en;q=0.8" },
+    be: { locale: "nl-BE", timezone: "Europe/Brussels", language: "nl-BE,nl;q=0.9,fr;q=0.8,en;q=0.7" },
+    at: { locale: "de-AT", timezone: "Europe/Vienna", language: "de-AT,de;q=0.9,en;q=0.8" },
+    ch: { locale: "de-CH", timezone: "Europe/Zurich", language: "de-CH,de;q=0.9,fr;q=0.8,en;q=0.7" },
+    se: { locale: "sv-SE", timezone: "Europe/Stockholm", language: "sv-SE,sv;q=0.9,en;q=0.8" },
+    no: { locale: "nb-NO", timezone: "Europe/Oslo", language: "nb-NO,nb;q=0.9,en;q=0.8" },
+    dk: { locale: "da-DK", timezone: "Europe/Copenhagen", language: "da-DK,da;q=0.9,en;q=0.8" },
+    fi: { locale: "fi-FI", timezone: "Europe/Helsinki", language: "fi-FI,fi;q=0.9,en;q=0.8" },
+    pl: { locale: "pl-PL", timezone: "Europe/Warsaw", language: "pl-PL,pl;q=0.9,en;q=0.8" },
+    cz: { locale: "cs-CZ", timezone: "Europe/Prague", language: "cs-CZ,cs;q=0.9,en;q=0.8" },
+    ro: { locale: "ro-RO", timezone: "Europe/Bucharest", language: "ro-RO,ro;q=0.9,en;q=0.8" },
+    hu: { locale: "hu-HU", timezone: "Europe/Budapest", language: "hu-HU,hu;q=0.9,en;q=0.8" },
+    bg: { locale: "bg-BG", timezone: "Europe/Sofia", language: "bg-BG,bg;q=0.9,en;q=0.8" },
+    hr: { locale: "hr-HR", timezone: "Europe/Zagreb", language: "hr-HR,hr;q=0.9,en;q=0.8" },
+    sk: { locale: "sk-SK", timezone: "Europe/Bratislava", language: "sk-SK,sk;q=0.9,en;q=0.8" },
+    si: { locale: "sl-SI", timezone: "Europe/Ljubljana", language: "sl-SI,sl;q=0.9,en;q=0.8" },
+    rs: { locale: "sr-RS", timezone: "Europe/Belgrade", language: "sr-RS,sr;q=0.9,en;q=0.8" },
+    ua: { locale: "uk-UA", timezone: "Europe/Kiev", language: "uk-UA,uk;q=0.9,en;q=0.8" },
+    ru: { locale: "ru-RU", timezone: "Europe/Moscow", language: "ru-RU,ru;q=0.9,en;q=0.8" },
+    tr: { locale: "tr-TR", timezone: "Europe/Istanbul", language: "tr-TR,tr;q=0.9,en;q=0.8" },
+    gr: { locale: "el-GR", timezone: "Europe/Athens", language: "el-GR,el;q=0.9,en;q=0.8" },
+    ie: { locale: "en-IE", timezone: "Europe/Dublin", language: "en-IE,en;q=0.9" },
+    il: { locale: "he-IL", timezone: "Asia/Jerusalem", language: "he-IL,he;q=0.9,en;q=0.8" },
+    ae: { locale: "ar-AE", timezone: "Asia/Dubai", language: "ar-AE,ar;q=0.9,en;q=0.8" },
+    sa: { locale: "ar-SA", timezone: "Asia/Riyadh", language: "ar-SA,ar;q=0.9,en;q=0.8" },
+    eg: { locale: "ar-EG", timezone: "Africa/Cairo", language: "ar-EG,ar;q=0.9,en;q=0.8" },
+    ma: { locale: "fr-MA", timezone: "Africa/Casablanca", language: "fr-MA,fr;q=0.9,ar;q=0.8,en;q=0.7" },
+    za: { locale: "en-ZA", timezone: "Africa/Johannesburg", language: "en-ZA,en;q=0.9" },
+    ng: { locale: "en-NG", timezone: "Africa/Lagos", language: "en-NG,en;q=0.9" },
+    ke: { locale: "en-KE", timezone: "Africa/Nairobi", language: "en-KE,en;q=0.9" },
+    in: { locale: "en-IN", timezone: "Asia/Kolkata", language: "en-IN,en;q=0.9,hi;q=0.8" },
+    jp: { locale: "ja-JP", timezone: "Asia/Tokyo", language: "ja-JP,ja;q=0.9,en;q=0.8" },
+    kr: { locale: "ko-KR", timezone: "Asia/Seoul", language: "ko-KR,ko;q=0.9,en;q=0.8" },
+    cn: { locale: "zh-CN", timezone: "Asia/Shanghai", language: "zh-CN,zh;q=0.9,en;q=0.8" },
+    tw: { locale: "zh-TW", timezone: "Asia/Taipei", language: "zh-TW,zh;q=0.9,en;q=0.8" },
+    hk: { locale: "zh-HK", timezone: "Asia/Hong_Kong", language: "zh-HK,zh;q=0.9,en;q=0.8" },
+    sg: { locale: "en-SG", timezone: "Asia/Singapore", language: "en-SG,en;q=0.9" },
+    my: { locale: "ms-MY", timezone: "Asia/Kuala_Lumpur", language: "ms-MY,ms;q=0.9,en;q=0.8" },
+    th: { locale: "th-TH", timezone: "Asia/Bangkok", language: "th-TH,th;q=0.9,en;q=0.8" },
+    vn: { locale: "vi-VN", timezone: "Asia/Ho_Chi_Minh", language: "vi-VN,vi;q=0.9,en;q=0.8" },
+    ph: { locale: "en-PH", timezone: "Asia/Manila", language: "en-PH,en;q=0.9" },
+    id: { locale: "id-ID", timezone: "Asia/Jakarta", language: "id-ID,id;q=0.9,en;q=0.8" },
+    pk: { locale: "ur-PK", timezone: "Asia/Karachi", language: "ur-PK,ur;q=0.9,en;q=0.8" },
+    bd: { locale: "bn-BD", timezone: "Asia/Dhaka", language: "bn-BD,bn;q=0.9,en;q=0.8" },
+    mx: { locale: "es-MX", timezone: "America/Mexico_City", language: "es-MX,es;q=0.9,en;q=0.8" },
+    ar: { locale: "es-AR", timezone: "America/Argentina/Buenos_Aires", language: "es-AR,es;q=0.9,en;q=0.8" },
+    co: { locale: "es-CO", timezone: "America/Bogota", language: "es-CO,es;q=0.9,en;q=0.8" },
+    cl: { locale: "es-CL", timezone: "America/Santiago", language: "es-CL,es;q=0.9,en;q=0.8" },
+    pe: { locale: "es-PE", timezone: "America/Lima", language: "es-PE,es;q=0.9,en;q=0.8" },
+    ec: { locale: "es-EC", timezone: "America/Guayaquil", language: "es-EC,es;q=0.9,en;q=0.8" },
+    ve: { locale: "es-VE", timezone: "America/Caracas", language: "es-VE,es;q=0.9,en;q=0.8" },
+    cr: { locale: "es-CR", timezone: "America/Costa_Rica", language: "es-CR,es;q=0.9,en;q=0.8" },
+    pa: { locale: "es-PA", timezone: "America/Panama", language: "es-PA,es;q=0.9,en;q=0.8" },
+    do: { locale: "es-DO", timezone: "America/Santo_Domingo", language: "es-DO,es;q=0.9,en;q=0.8" },
+    pr: { locale: "es-PR", timezone: "America/Puerto_Rico", language: "es-PR,es;q=0.9,en;q=0.8" },
+    tt: { locale: "en-TT", timezone: "America/Port_of_Spain", language: "en-TT,en;q=0.9" },
+    fj: { locale: "en-FJ", timezone: "Pacific/Fiji", language: "en-FJ,en;q=0.9" },
+    nz: { locale: "en-NZ", timezone: "Pacific/Auckland", language: "en-NZ,en;q=0.9" },
+    bo: { locale: "es-BO", timezone: "America/La_Paz", language: "es-BO,es;q=0.9,en;q=0.8" },
+    py: { locale: "es-PY", timezone: "America/Asuncion", language: "es-PY,es;q=0.9,en;q=0.8" },
+    uy: { locale: "es-UY", timezone: "America/Montevideo", language: "es-UY,es;q=0.9,en;q=0.8" },
+    ci: { locale: "fr-CI", timezone: "Africa/Abidjan", language: "fr-CI,fr;q=0.9,en;q=0.8" },
+    sy: { locale: "ar-SY", timezone: "Asia/Damascus", language: "ar-SY,ar;q=0.9,en;q=0.8" },
+};
+
+/**
+ * Get locale settings for a given country code.
+ * Falls back to US English if the country is not mapped.
+ */
+function getCountryLocale(countryCode) {
+    const code = (countryCode || "us").toLowerCase();
+    return countryLocaleMap[code] || countryLocaleMap["us"];
+}
+
+module.exports = { getCountryLocale };

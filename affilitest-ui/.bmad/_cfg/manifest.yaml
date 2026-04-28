@@ -1,0 +1,8 @@
+installation:
+  version: 6.0.0-alpha.9
+  installDate: '2025-11-13T14:06:07.551Z'
+  lastUpdated: '2025-11-13T14:06:07.551Z'
+modules:
+  - core
+  - bmm
+ides: []
